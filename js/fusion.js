@@ -126,7 +126,7 @@ function cargarTareas() {
     return;
   }
 
-  fetch("http://localhost:3000/tareas")
+  fetch("https://c4a74189feb5.ngrok-free.app/tareas", { headers: { "ngrok-skip-browser-warning": "true","Content-Type":"application/json" } })
     .then(res => res.json())
     .then(arrTareas => {
       localStorage.setItem("tareas", JSON.stringify(arrTareas));
@@ -148,9 +148,9 @@ function agregarTarea(descripcion) {
     return;
   }
 
-  fetch("http://localhost:3000/tareas", {
+  fetch("https://c4a74189feb5.ngrok-free.app/tareas", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "ngrok-skip-browser-warning": "true", "Content-Type":"application/json" },
     body: JSON.stringify({ descripcion })
   })
     .then(res => res.json())
@@ -158,14 +158,14 @@ function agregarTarea(descripcion) {
 }
 
 function eliminarTarea(id) {
-  fetch(`http://localhost:3000/tareas/${id}`, { method: "DELETE" })
+  fetch(`https://c4a74189feb5.ngrok-free.app/tareas/${id}`, { method: "DELETE", headers: { "Content-Type": "application/json", "ngrok-skip-browser-warning": "true" } })
     .then(() => cargarTareas());
 }
 
 function editarTarea(id, descripcion) {
-  fetch(`http://localhost:3000/tareas/${id}`, {
+  fetch(`https://c4a74189feb5.ngrok-free.app/tareas/${id}`, {
     method: "PUT",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", "ngrok-skip-browser-warning": "true", "Content-Type":"application/json" },
     body: JSON.stringify({ descripcion })
   })
     .then(() => cargarTareas());
