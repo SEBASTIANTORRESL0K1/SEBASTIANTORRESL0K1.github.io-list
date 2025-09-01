@@ -18,9 +18,9 @@ function procesarPendientes() {
 
   const promesas = pendientes.map(op => {
     if (op.tipo === "POST") {
-      return fetch("http://localhost:3000/tareas", {
+      return fetch("https://c4a74189feb5.ngrok-free.app/tareas", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json","ngrok-skip-browser-warning": "true" },
         body: JSON.stringify({ descripcion: op.descripcion })
       })
       .then(res => res.json())
@@ -34,14 +34,19 @@ function procesarPendientes() {
 
     if (op.tipo === "DELETE") {
       const idReal = mapaIds[op.id] || op.id;
-      return fetch(`http://localhost:3000/tareas/${idReal}`, { method: "DELETE" });
+      return fetch(`https://c4a74189feb5.ngrok-free.app/tareas/${idReal}`, 
+        { method: "DELETE",
+            headers: { "Content-Type": "application/json",
+                "ngrok-skip-browser-warning": "true"
+             }
+       });
     }
 
     if (op.tipo === "PUT") {
       const idReal = mapaIds[op.id] || op.id;
-      return fetch(`http://localhost:3000/tareas/${idReal}`, {
+      return fetch(`https://c4a74189feb5.ngrok-free.app/tareas/${idReal}`, {
         method: "PUT",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "ngrok-skip-browser-warning": "true" },
         body: JSON.stringify({ descripcion: op.descripcion })
       });
     }
